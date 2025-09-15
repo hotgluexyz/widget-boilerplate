@@ -3,6 +3,12 @@
 import { Pool } from 'pg'
 
 export async function pullPGData(tableName: string, isoTimeColumn: string) {
+  // Check if DATABASE_URL is set
+  if (!process.env.DATABASE_URL) {
+    console.error('DATABASE_URL environment variable is not set')
+    return null
+  }
+
   const pool = new Pool({
     connectionString: process.env.DATABASE_URL,
   })

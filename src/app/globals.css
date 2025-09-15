@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@hotglue/widget-gamma/dist/widget-react.css";
 
 :root {
   --background: #ffffff;

@@ -23,7 +23,7 @@ export default function GraphView({
 }: {
   tenantIsLinked: boolean
 }) {
-  const [chartData, setChartData] = useState([])
+  const [chartData, setChartData] = useState<{ month: string, records: number }[]>([])
   const [isLoading, setIsLoading] = useState(true)
 
   const fetchData = async () => {

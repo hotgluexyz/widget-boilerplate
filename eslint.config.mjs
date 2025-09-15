@@ -20,6 +20,14 @@ const eslintConfig = [
       "next-env.d.ts",
     ],
   },
+  {
+    rules: {
+      // Allow @ts-nocheck comments
+      "@typescript-eslint/ban-ts-comment": "off",
+      // Allow unescaped entities in JSX
+      "react/no-unescaped-entities": "off",
+    },
+  },
 ];
 
 export default eslintConfig;

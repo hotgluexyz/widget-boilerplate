@@ -1,29 +1,21 @@
-import { useHotglue } from "@hotglue/widget";
-import { v4 as uuidv4 } from 'uuid';
+import { useHotglue, Widget } from "@hotglue/widget-gamma";
 export default function WidgetLauncher({ setTenantIsLinked }: { setTenantIsLinked: (tenantIsLinked: boolean) => void }) {
-    const { openWidget } = useHotglue();
+    const { link } = useHotglue({
+      tenantId: 'mrbluesky',
+      environmentId: process.env.NEXT_PUBLIC_HOTGLUE_ENV_ID ?? '',
+      apiKey: process.env.NEXT_PUBLIC_HOTGLUE_PUBLIC_KEY ?? '',
+    });
     
     const handleOpenWidget = () => {
-        openWidget(uuidv4(), {
-          flow: process.env.NEXT_PUBLIC_FLOW_ID ?? '',
-          listener: {
-            onConnectorLinked: () => {
-              setTenantIsLinked(true)
-            },
-            onSourceLinked: () => {
-              setTenantIsLinked(true)
-            },
-            onConnectorUnlinked: () => {
-              setTenantIsLinked(false)
-            },
-            onSourceUnlinked: () => {
-              setTenantIsLinked(false)
-            }
-          }
-          });
+        link({
+            tenantId: 'test-lior',
+            flowId: process.env.NEXT_PUBLIC_FLOW_ID ?? '',
+            connectorId: 'zoho'
+        });
       };
     return (
       <div>
+        <Widget />
         <button
       className={`
         bg-green-500 
