@@ -3,7 +3,7 @@ import path from 'path';
 
 const nextConfig: NextConfig = {
   /* config options here */
-  transpilePackages: ['@hotglue/widget-gamma'],
+  transpilePackages: ['@hotglue/widget'],
   outputFileTracingRoot: path.join(__dirname, '../'),
   output: 'export'
 };

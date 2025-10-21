@@ -10,11 +10,10 @@ export default function Home() {
   
     <div className={`
       flex flex-col items-center gap-8
-      h-screen py-20 text-center
-      bg-gradient-to-b from-red-100 to-purple-100
+      h-full py-20
       `}>
-      <h1 className="text-3xl font-bold">Hotglue Widget Demo</h1>
-      <GraphView tenantIsLinked={tenantIsLinked} />
+      <h1 className="text-3xl font-bold text-black">Hotglue Widget Demo</h1>
+      {/* <GraphView tenantIsLinked={tenantIsLinked} /> */}
       <WidgetLauncher setTenantIsLinked={setTenantIsLinked} />
     </div>
   );

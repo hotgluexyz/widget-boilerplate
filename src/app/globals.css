@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "@hotglue/widget-gamma/dist/widget-react.css";
+@import "@hotglue/widget/dist/widget-react.css";
 
 :root {
   --background: #ffffff;
@@ -13,12 +13,7 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+
 
 body {
   background: var(--background);
